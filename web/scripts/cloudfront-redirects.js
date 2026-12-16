@@ -11,10 +11,11 @@ const legacy = {
 
 function queryOf(querystring) {
   const pairs = [];
-  for (const key of Object.keys(querystring)) {
+  // O CloudFront não aceita for...of.
+  Object.keys(querystring).forEach((key) => {
     const entry = querystring[key];
-    for (const item of entry.multiValue || [entry]) pairs.push(item.value ? `${key}=${item.value}` : key);
-  }
+    (entry.multiValue || [entry]).forEach((item) => pairs.push(item.value ? `${key}=${item.value}` : key));
+  });
   return pairs.length > 0 ? `?${pairs.join('&')}` : '';
 }
 

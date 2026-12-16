@@ -80,6 +80,11 @@ PY
       etag=$(aws cloudfront create-function --name "$function" --function-config "$config" \
         --function-code "fileb://$here/cloudfront-redirects.js" --query ETag)
     fi
+    # Testa na AWS antes de ativar: um erro na função derrubaria o site.
+    echo '{"version":"1.0","context":{"eventType":"viewer-request"},"viewer":{"ip":"192.0.2.1"},"request":{"method":"GET","uri":"/imoveis","querystring":{"utm":{"value":"a"}},"headers":{"host":{"value":"www.teclaparque.com"}},"cookies":{}}}' > "$work/event.json"
+    result=$(aws cloudfront test-function --name "$function" --if-match "$etag" --event-object "fileb://$work/event.json" \
+      --query 'TestResult.[FunctionErrorMessage,FunctionOutput]')
+    [[ "$result" == *"https://$domain/imoveis/?utm=a"* ]] || { echo "A função falhou no teste e não foi ativada: $result"; exit 1; }
     function_arn=$(aws cloudfront publish-function --name "$function" --if-match "$etag" \
       --query FunctionSummary.FunctionMetadata.FunctionARN)
 
