@@ -18,8 +18,8 @@ export default function PrivacyPage() {
         <p>O site não armazena a mensagem que você escreve: ela é levada ao WhatsApp, onde você decide se quer enviá-la. Quando você entra em contato, usamos os dados informados para responder à sua solicitação.</p>
 
         <h2>Medição de visitas</h2>
-        <p>Podemos usar o Google Tag Manager e o Google Analytics para entender como o site é usado, como páginas visitadas e cliques nos botões de contato. Essas ferramentas só são carregadas se você aceitar, e não enviamos a elas o texto da sua mensagem.</p>
-        <p>Guardamos sua escolha neste navegador por até 12 meses. Quando a medição está ativa no site, você pode mudar de ideia em “Preferências de cookies”, no rodapé.</p>
+        <p>Usamos o Google Analytics para entender como o site é usado, como páginas visitadas e cliques nos botões de contato. Ele só é carregado se você aceitar, e não enviamos a ele o texto da sua mensagem.</p>
+        <p>Guardamos sua escolha neste navegador por até 12 meses. Você pode mudar de ideia em “Preferências de cookies”, no rodapé.</p>
 
         <h2>Mapa</h2>
         <p>O Google Maps só é carregado quando você clica em “Carregar mapa do Google”. A partir daí, o Google pode receber dados como seu endereço IP, conforme a <a href="https://policies.google.com/privacy?hl=pt-BR">política de privacidade do Google</a>.</p>

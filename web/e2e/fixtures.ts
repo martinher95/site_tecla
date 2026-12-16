@@ -31,12 +31,13 @@ export const test = base.extend<{ externalRequests: string[] }>({
   ],
 });
 
-/** Eventos enviados ao dataLayer, sem os comandos de consentimento. */
+/** Eventos enviados ao Analytics, sem os comandos de configuração. */
 export function trackedEvents(page: Page) {
   return page.evaluate(() =>
-    (window.dataLayer ?? []).filter(
-      (item): item is Record<string, string> => 'event' in (item as object) && !('gtm.start' in (item as object)),
-    ),
+    (window.dataLayer ?? [])
+      .map((item) => Array.from(item as IArguments) as [string, string, Record<string, string>])
+      .filter(([command]) => command === 'event')
+      .map(([, event, params]) => ({ event, ...params })),
   );
 }
 

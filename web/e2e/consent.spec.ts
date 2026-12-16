@@ -10,10 +10,10 @@ test('nada externo carrega antes do aceite nem depois da recusa', async ({ page,
   expect(await trackedEvents(page)).toEqual([]);
 });
 
-test('aceite carrega o GTM e envia eventos sem o texto da mensagem', async ({ page, externalRequests }) => {
+test('aceite carrega o Analytics e envia eventos sem o texto da mensagem', async ({ page, externalRequests }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Aceitar' }).click();
-  await expect.poll(() => externalRequests).toEqual(['https://www.googletagmanager.com/gtm.js?id=GTM-TESTE00']);
+  await expect.poll(() => externalRequests).toEqual(['https://www.googletagmanager.com/gtag/js?id=G-TESTE00']);
 
   await page.evaluate(() => {
     window.open = () => null;
@@ -29,10 +29,10 @@ test('aceite carrega o GTM e envia eventos sem o texto da mensagem', async ({ pa
     { event: 'map_open' },
     { event: 'property_view', property: 'galpao-2' },
   ]);
-  expect(await page.evaluate(() => JSON.stringify(window.dataLayer))).not.toContain('mensagem privada');
+  expect(await page.evaluate(() => JSON.stringify(window.dataLayer?.map((item) => Array.from(item as IArguments))))).not.toContain('mensagem privada');
 });
 
-test('revogar apaga os cookies do Analytics e descarrega o GTM', async ({ page, context, baseURL }) => {
+test('revogar apaga os cookies do Analytics e descarrega o script', async ({ page, context, baseURL }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'Aceitar' }).click();
   await context.addCookies([{ name: '_ga', value: 'teste', url: baseURL! }]);

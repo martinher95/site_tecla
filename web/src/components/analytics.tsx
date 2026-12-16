@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useSyncExternalStore } from 'react';
-import { contactEvent, loadGtm, track, unloadGtm } from '@/lib/analytics';
+import { contactEvent, loadAnalytics, track, unloadAnalytics } from '@/lib/analytics';
 import { getConsent, subscribeConsent } from '@/lib/consent';
 import { propertySlugFromPath } from '@/lib/property';
 
@@ -20,8 +20,8 @@ export function Analytics() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (consent === 'granted') loadGtm();
-    if (consent === 'denied') unloadGtm();
+    if (consent === 'granted') loadAnalytics();
+    if (consent === 'denied') unloadAnalytics();
   }, [consent]);
 
   useEffect(() => {

@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ConsentPreferencesButton } from '@/components/consent-banner';
 import { navigation } from '@/content/navigation';
 import { site } from '@/content/site';
-import { gtmId } from '@/lib/analytics';
+import { analyticsId } from '@/lib/analytics';
 
 export function Footer() {
   const { address, phones, social } = site;
@@ -36,7 +36,7 @@ export function Footer() {
       <div className="shell flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 py-6 text-sm text-white/70">
         <p className="mr-auto">© {new Date().getFullYear()} {site.name}. Todos os direitos reservados.</p>
         <Link href="/privacidade/" className="underline hover:text-white">Política de privacidade</Link>
-        {gtmId && <ConsentPreferencesButton />}
+        {analyticsId && <ConsentPreferencesButton />}
       </div>
     </footer>
   );

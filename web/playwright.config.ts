@@ -13,9 +13,9 @@ export default defineConfig({
     { name: 'celular', use: { ...devices['Pixel 7'], channel: process.env.PLAYWRIGHT_CHANNEL } },
   ],
   webServer: {
-    // Versão separada, com um GTM fictício, para testar o consentimento sem alterar `out/`.
+    // Versão separada, com um ID fictício do Analytics, para testar o consentimento sem alterar `out/`.
     command: `npm run build && node scripts/serve.ts out-e2e ${port}`,
-    env: { BUILD_DIR: 'out-e2e', NEXT_PUBLIC_GTM_ID: 'GTM-TESTE00' },
+    env: { BUILD_DIR: 'out-e2e', NEXT_PUBLIC_GA_ID: 'G-TESTE00' },
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: false,
     timeout: 180_000,

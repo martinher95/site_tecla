@@ -24,21 +24,15 @@ Para marcar um imóvel como ocupado, use `available: false`.
 Copie `.env.example` para `.env.local`. Os valores entram no site durante o build:
 depois de alterá-los, compile e publique de novo.
 
-## Google Tag Manager e GA4
-Sem `NEXT_PUBLIC_GTM_ID`, nenhuma tag nem aviso de cookies aparece. Com ele, o GTM
-só carrega depois que o visitante aceita.
+## Google Analytics
+O ID de medição fica em `src/content/site.ts` e só é carregado depois que o visitante aceita os
+cookies. Para desligar a medição e o aviso em um build, use `NEXT_PUBLIC_GA_ID=` (vazio).
 
-1. Crie o contêiner Web em tagmanager.google.com e a propriedade em analytics.google.com.
-2. Informe o `GTM-...` em `NEXT_PUBLIC_GTM_ID`. **Não** inclua o GA4 no código: isso duplicaria a contagem.
-3. No GTM, crie a tag "Tag do Google" com o ID `G-...` e o acionador "Initialization - All Pages".
-4. Crie variáveis da camada de dados: `position`, `property` e `filter`.
-5. Crie um acionador de evento personalizado com a expressão regular
-   `^(whatsapp_click|phone_click|email_click|property_view|property_filter|map_open)$`.
-6. Crie a tag "Evento do GA4" com o nome `{{Event}}`, os três parâmetros e esse acionador.
-7. Teste no modo Visualizar do GTM e só então publique o contêiner.
-8. No GA4, marque `whatsapp_click`, `phone_click` e `email_click` como eventos principais e
-   registre `position`, `property` e `filter` como dimensões personalizadas.
+Além das visitas, o site envia `whatsapp_click`, `phone_click`, `email_click`, `property_view`,
+`property_filter` e `map_open`. No Analytics, marque os três cliques de contato como eventos
+principais e registre `position`, `property` e `filter` como dimensões personalizadas.
 
+Não adicione também um contêiner do Tag Manager com o mesmo ID: isso duplicaria a contagem.
 Nunca envie ao Google o texto da mensagem ou dados pessoais.
 
 ## Search Console

@@ -1,6 +1,8 @@
 export const site = {
   name: 'Tecla Parque Industrial',
   url: 'https://teclaparque.com',
+  /** ID de medição do Google Analytics. É público. */
+  analyticsId: 'G-SNM5FQW50H',
   email: 'teclaparque@gmail.com',
   address: {
     street: 'Estrada Municipal Ver. Klaus Lennertz',
