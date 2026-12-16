@@ -7,7 +7,7 @@ import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
 import { MobileContactBar } from '@/components/mobile-contact-bar';
 import { hero, site } from '@/content/site';
-import { gtmId } from '@/lib/analytics';
+import { analyticsId } from '@/lib/analytics';
 import './globals.css';
 
 const archivo = Archivo({ subsets: ['latin'], variable: '--font-archivo', display: 'swap' });
@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="conteudo">{children}</main>
         <Footer />
         <MobileContactBar />
-        {gtmId && (
+        {analyticsId && (
           <>
             <ConsentBanner />
             <Analytics />

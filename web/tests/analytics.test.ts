@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { contactEvent, gtmId } from '../src/lib/analytics.ts';
+import { analyticsId, contactEvent } from '../src/lib/analytics.ts';
 import { parseConsent, serializeConsent } from '../src/lib/consent.ts';
 import { propertySlugFromPath } from '../src/lib/property.ts';
 
@@ -19,8 +19,8 @@ test('consentimento ausente ou corrompido nunca vale como aceite', () => {
   }
 });
 
-test('sem ID configurado o GTM fica desligado', () => {
-  assert.equal(gtmId, '');
+test('ID do Analytics tem o formato esperado', () => {
+  assert.match(analyticsId, /^G-[A-Z0-9]{10}$/);
 });
 
 test('cliques de contato são identificados pelo link', () => {
