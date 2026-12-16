@@ -57,4 +57,4 @@ O roteiro `scripts/deploy.sh` roda no AWS CloudShell, dentro do console da AWS:
    Isso faz o backup e mostra a prévia, sem publicar.
 4. Baixe o backup e só então repita o comando com `--publicar` no final.
 
-Para voltar à versão anterior: `aws s3 sync ~/backup-NOME-DO-BUCKET s3://NOME-DO-BUCKET --exclude .completo --exact-timestamps`.
+Para voltar à versão anterior: `aws s3 cp ~/backup-NOME-DO-BUCKET s3://NOME-DO-BUCKET --recursive --exclude .completo`.

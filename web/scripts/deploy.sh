@@ -25,7 +25,15 @@ if [[ -z "$mode" ]]; then
   echo "== Backup em $backup"
   rm -f "$backup/.completo"
   mkdir -p "$backup"
-  aws s3 sync "s3://$bucket" "$backup" --only-show-errors
+  # Copia por pasta e pula logs/, que tem arquivos demais e não faz parte do site.
+  list() { aws s3api list-objects-v2 --bucket "$bucket" --delimiter / --query "$1" --output text | tr '\t' '\n' | grep -vx None || true; }
+  list 'CommonPrefixes[].Prefix' | while read -r prefix; do
+    [[ "$prefix" == logs/ ]] || aws s3 cp "s3://$bucket/$prefix" "$backup/$prefix" --recursive --only-show-errors </dev/null
+  done
+  list 'Contents[].Key' | while read -r key; do
+    aws s3 cp "s3://$bucket/$key" "$backup/$key" --only-show-errors </dev/null
+  done
+  [[ -f "$backup/index.html" ]] || { echo "Backup incompleto: index.html não foi copiado"; exit 1; }
   tar -czf "$backup.tar.gz" -C "$HOME" "$(basename "$backup")"
   touch "$backup/.completo"
   echo "$(find "$backup" -type f ! -name .completo | wc -l) arquivos salvos"
