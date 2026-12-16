@@ -16,6 +16,8 @@ export interface Property {
   features: readonly string[];
   /** Arquivo original em assets/img/portfolio. */
   image: { file: keyof typeof manifest; alt: string };
+  /** Segunda foto, com arquivo original em assets/img. */
+  extraImage?: { file: keyof typeof manifest; alt: string };
   /** Página do site antigo que deve redirecionar para este imóvel. */
   legacyPath?: string;
 }
@@ -59,6 +61,7 @@ export const properties: readonly Property[] = [
     completed: 'Janeiro de 2022',
     features: ['Banheiro interno', 'Espaço para carros e caminhões'],
     image: { file: 'galpao3.jpg', alt: 'Fachada lateral do Galpão 3 e pátio de brita' },
+    extraImage: { file: 'aerea-galpoes.jpg', alt: 'Vista aérea do Galpão 3, à direita, com o pátio ao redor e os outros galpões ao lado' },
     legacyPath: '/galpao3-details.html',
   },
   {

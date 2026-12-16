@@ -8,7 +8,7 @@ import type { ImageAsset } from '../src/lib/images.ts';
 
 const source = new URL('../../assets/img/', import.meta.url);
 const output = new URL('../public/img/', import.meta.url);
-const files = [...properties.map(({ image }) => `portfolio/${image.file}`), 'area_grv.svg-2.png'];
+const files = [...properties.map(({ image }) => `portfolio/${image.file}`), 'area_grv.svg-2.png', 'aerea-galpoes.jpg'];
 const manifest: Record<string, ImageAsset> = {};
 
 await mkdir(output, { recursive: true });

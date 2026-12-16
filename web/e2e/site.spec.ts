@@ -69,6 +69,14 @@ test('foto amplia e fecha pelo teclado', async ({ page }) => {
   await expect(trigger).toBeFocused();
 });
 
+test('Galpão 3 mostra também a foto aérea', async ({ page }) => {
+  await page.goto('/imoveis/galpao-3/');
+  await page.getByRole('button', { name: /Vista aérea do Galpão 3/ }).click();
+  const photo = page.getByRole('dialog').getByRole('img');
+  await expect(photo).toBeVisible();
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+});
+
 test('contato rápido do celular cita o imóvel aberto', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Barra exclusiva do celular');
   await page.goto('/imoveis/galpao-3/');

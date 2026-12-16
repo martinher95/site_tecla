@@ -51,7 +51,7 @@ export default function HomePage() {
               <WhatsAppLink>Falar no WhatsApp</WhatsAppLink>
             </div>
           </div>
-          <Picture file="galpao1.jpeg" alt="Galpão industrial do parque, com portão e pátio" sizes="(min-width: 1024px) 50vw, 100vw" priority className="h-64 w-full object-cover sm:h-96 lg:h-full lg:max-h-[42rem]" />
+          <Picture file="aerea-galpoes.jpg" alt="Vista aérea de três galpões do parque, com pátio e morros ao fundo" sizes="(min-width: 1024px) 50vw, 100vw" priority className="h-64 w-full object-cover object-[30%_50%] sm:h-96 lg:h-full lg:max-h-[42rem]" />
         </div>
       </section>
 

@@ -37,7 +37,7 @@ export default async function PropertyPage({ params }: PageProps) {
   const property = findProperty((await params).slug);
   if (!property) notFound();
 
-  const { name, type, available, summary, completed, features, image } = property;
+  const { name, type, available, summary, completed, features, image, extraImage } = property;
   const specs = [...propertySpecs(property), ...(completed ? [{ label: 'Conclusão', value: completed }] : [])];
   const { realEstate } = site.phones;
   const breadcrumb = {
@@ -64,7 +64,10 @@ export default async function PropertyPage({ params }: PageProps) {
         </nav>
 
         <div className="mt-6 grid items-start gap-8 lg:grid-cols-[3fr_2fr] lg:gap-12">
-          <ZoomablePicture file={image.file} alt={image.alt} />
+          <div className="grid gap-4">
+            <ZoomablePicture file={image.file} alt={image.alt} priority />
+            {extraImage && <ZoomablePicture file={extraImage.file} alt={extraImage.alt} />}
+          </div>
           <div>
             <p className="flex flex-wrap gap-x-4 font-medium text-steel">
               {typeLabel[type]}

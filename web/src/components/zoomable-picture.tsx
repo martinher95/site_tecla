@@ -4,7 +4,7 @@ import { Maximize2, X } from 'lucide-react';
 import { useRef } from 'react';
 import { Picture } from '@/components/picture';
 
-export function ZoomablePicture({ file, alt }: { file: string; alt: string }) {
+export function ZoomablePicture({ file, alt, priority = false }: { file: string; alt: string; priority?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   return (
@@ -14,7 +14,7 @@ export function ZoomablePicture({ file, alt }: { file: string; alt: string }) {
         onClick={() => dialog.current?.showModal()}
         className="relative block w-full cursor-zoom-in overflow-hidden rounded-lg"
       >
-        <Picture file={file} alt={alt} sizes="(min-width: 1024px) 700px, 100vw" priority className="aspect-[4/3] w-full object-cover" />
+        <Picture file={file} alt={alt} sizes="(min-width: 1024px) 700px, 100vw" priority={priority} className="aspect-[4/3] w-full object-cover" />
         <span className="btn absolute right-3 bottom-3 bg-white text-navy">
           <Maximize2 aria-hidden className="size-5" />
           Ampliar foto
