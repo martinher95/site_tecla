@@ -43,7 +43,7 @@ Nunca envie ao Google o texto da mensagem ou dados pessoais.
 
 ## Search Console
 Cadastre o domínio em search.google.com/search-console, confirme por DNS e envie
-`http://teclaparque.com/sitemap.xml`.
+`https://teclaparque.com/sitemap.xml`.
 
 ## Homologação
 Compile com `NEXT_PUBLIC_NOINDEX=true`. Não use esse valor em produção.
@@ -58,3 +58,17 @@ O roteiro `scripts/deploy.sh` roda no AWS CloudShell, dentro do console da AWS:
 4. Baixe o backup e só então repita o comando com `--publicar` no final.
 
 Para voltar à versão anterior: `aws s3 cp ~/backup-NOME-DO-BUCKET s3://NOME-DO-BUCKET --recursive --exclude .completo`.
+
+## HTTPS
+O CloudFront atende `teclaparque.com` e `www` com HTTPS e busca os arquivos no S3. O roteiro
+`scripts/https.sh` vai no mesmo pacote e roda no CloudShell, nesta ordem:
+
+1. `bash tecla/https.sh certificado`
+2. `bash tecla/https.sh cloudfront`, que não altera o site no ar. Execute de novo quando mudar
+   `scripts/cloudfront-redirects.js`.
+3. `bash tecla/https.sh dns`
+
+Para voltar ao S3 sem HTTPS: `bash tecla/https.sh desfazer`.
+
+As páginas são revalidadas a cada visita. As imagens ficam até 24 horas em cache: ao trocar uma foto,
+use outro nome de arquivo.
