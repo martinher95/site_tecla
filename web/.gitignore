@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+out-e2e/
+test-results/
+playwright-report/
+.deploy/
+tecla-deploy.zip

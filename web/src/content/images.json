@@ -1,0 +1,52 @@
+{
+  "galpao1.jpeg": {
+    "name": "galpao1",
+    "width": 1600,
+    "height": 1200
+  },
+  "galpao2.jpeg": {
+    "name": "galpao2",
+    "width": 1197,
+    "height": 852
+  },
+  "galpao3.jpg": {
+    "name": "galpao3",
+    "width": 1152,
+    "height": 864
+  },
+  "banca.jpeg": {
+    "name": "banca",
+    "width": 1280,
+    "height": 720
+  },
+  "terreno1.png": {
+    "name": "terreno1",
+    "width": 945,
+    "height": 715
+  },
+  "terreno2.png": {
+    "name": "terreno2",
+    "width": 1367,
+    "height": 735
+  },
+  "terreno3.png": {
+    "name": "terreno3",
+    "width": 1203,
+    "height": 628
+  },
+  "terreno5.png": {
+    "name": "terreno5",
+    "width": 925,
+    "height": 616
+  },
+  "area_grv.svg-2.png": {
+    "name": "area-grv-svg-2",
+    "width": 1420,
+    "height": 1002
+  },
+  "aerea-galpoes.jpg": {
+    "name": "aerea-galpoes",
+    "width": 1024,
+    "height": 683
+  }
+}
