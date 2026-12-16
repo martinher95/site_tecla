@@ -43,7 +43,18 @@ Nunca envie ao Google o texto da mensagem ou dados pessoais.
 
 ## Search Console
 Cadastre o domínio em search.google.com/search-console, confirme por DNS e envie
-`https://teclaparque.com/sitemap.xml`.
+`http://teclaparque.com/sitemap.xml`.
 
 ## Homologação
 Compile com `NEXT_PUBLIC_NOINDEX=true`. Não use esse valor em produção.
+
+## Publicação no S3
+O roteiro `scripts/deploy.sh` roda no AWS CloudShell, dentro do console da AWS:
+
+1. Execute `npm run build` e `npm run package`, que gera `tecla-deploy.zip`.
+2. No CloudShell, use **Actions > Upload file** para enviar o arquivo.
+3. Execute `unzip -oq tecla-deploy.zip -d tecla && bash tecla/deploy.sh NOME-DO-BUCKET`.
+   Isso faz o backup e mostra a prévia, sem publicar.
+4. Baixe o backup e só então repita o comando com `--publicar` no final.
+
+Para voltar à versão anterior: `aws s3 sync ~/backup-NOME-DO-BUCKET s3://NOME-DO-BUCKET --exclude .completo --exact-timestamps`.

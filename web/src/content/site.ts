@@ -1,6 +1,7 @@
 export const site = {
   name: 'Tecla Parque Industrial',
-  url: 'https://teclaparque.com',
+  /** Somente HTTP enquanto o site usar S3 sem CloudFront. Troque para https ao ativá-lo. */
+  url: 'http://teclaparque.com',
   email: 'teclaparque@gmail.com',
   address: {
     street: 'Estrada Municipal Ver. Klaus Lennertz',

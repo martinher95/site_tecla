@@ -8,3 +8,5 @@ next-env.d.ts
 out-e2e/
 test-results/
 playwright-report/
+.deploy/
+tecla-deploy.zip
